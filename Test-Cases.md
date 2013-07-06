@@ -1,12 +1,14 @@
 Bucket compaction
 -----------------
 Steps:
+
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Mutate all items in dataset. Wait for persistence and TAP replication.
 3. Trigger bucket compaction, report total compaction time.
 
 Variations:
+
 1. Environment.
 2. Number of items/resident ratio.
 3. Number of buckets.
@@ -14,6 +16,7 @@ Variations:
 Index compaction
 ----------------
 Steps:
+
 0. Disable auto-compaction, disable automatic index updates.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Define design documents.
@@ -23,6 +26,7 @@ Steps:
 6. Trigger index compaction, report total compaction time.
 
 Variations:
+
 1. Environment.
 2. Number of items/resident ratio.
 3. Index size.
@@ -31,6 +35,7 @@ Variations:
 Initial indexing
 ----------------
 Steps:
+
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -38,6 +43,7 @@ Steps:
 4. Trigger index build, report total indexing time.
 
 Variations:
+
 1. Environment.
 2. Number of items/resident ratio.
 3. Index size.
@@ -46,6 +52,7 @@ Variations:
 Incremental indexing
 --------------------
 Steps:
+
 0. Disable auto-compaction, disable automatic index updates.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -56,6 +63,7 @@ Steps:
 7. Trigger index build, report total indexing time.
 
 Variations:
+
 1. Environment.
 2. Number of items/resident ratio.
 3. Index size.
@@ -71,6 +79,7 @@ Steps:
 3. Initialize remote replication, report average replication rate.
 
 Variations:
+
 1. Environment.
 2. Number of items/resident ratio.
 3. Number of buckets.
