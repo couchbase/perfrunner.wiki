@@ -74,7 +74,7 @@ Initial XDC replication
 Steps:
 
 0. Disable auto-compaction.
-1. Create initial dataset, wait for persistence and TAP replication.
+1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Compact bucket.
 3. Initialize remote replication, report average replication rate.
 
@@ -83,4 +83,4 @@ Variations:
 1. Environment.
 2. Number of items/resident ratio.
 3. Number of buckets.
-4. Replication type (bi-dir/uni-dir).
+4. Replication type (bidir/unidir).
