@@ -10,8 +10,7 @@ Steps:
 Variations:
 
 1. Environment.
-2. Number of items/resident ratio.
-3. Number of buckets.
+2. Number of items.
 
 Index compaction
 ----------------
@@ -28,9 +27,8 @@ Steps:
 Variations:
 
 1. Environment.
-2. Number of items/resident ratio.
+2. Number of items.
 3. Index size.
-4. Number of buckets.
 
 Initial indexing
 ----------------
@@ -68,6 +66,37 @@ Variations:
 2. Number of items/resident ratio.
 3. Index size.
 4. Number of buckets.
+
+Static Rebalance
+----------------
+Steps:
+
+0. Disable auto-compaction.
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Compact bucket.
+3. Trigger cluster rebalance (IN/OUT), report total rebalance time.
+
+Variations:
+
+1. Environment.
+2. Number of items/resident ratio.
+
+Static Rebalance with Index
+----------------
+Steps:
+
+0. Disable auto-compaction.
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Compact bucket.
+3. Define design documents.
+4. Trigger index build, wait for indexing to finish.
+5. Trigger cluster rebalance (IN/OUT), report total rebalance time.
+
+Variations:
+
+1. Environment.
+2. Number of items/resident ratio.
+3. Index size.
 
 Initial XDC replication
 -----------------------
