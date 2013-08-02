@@ -64,3 +64,10 @@ Initial XDC replication
 1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Compact bucket.
 3. Initialize remote replication, report average replication rate.
+
+XDCR
+-----------------------
+1. Create initial dataset (source cluster), wait for persistence and TAP replication.
+2. Initialize remote replication, wait for initial replication, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Run front-end workload, report maximum XDCR lag and maximum XDCR queue length.
