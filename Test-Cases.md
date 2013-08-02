@@ -29,7 +29,8 @@ Flusher drain rate
 0. Disable auto-compaction.
 1. Disable persistence.
 2. Create initial dataset in memory.
-3. Enable persistence, wait for persistence. Report average drain rate per node.
+3. Start background read-only workload.
+4. Enable persistence, wait for persistence. Report average drain rate per node.
 
 Initial indexing
 ----------------
