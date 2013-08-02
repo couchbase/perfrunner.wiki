@@ -1,7 +1,5 @@
 Bucket compaction
 -----------------
-Steps:
-
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Mutate all items in dataset. Wait for persistence and TAP replication.
@@ -9,8 +7,6 @@ Steps:
 
 Index compaction
 ----------------
-Steps:
-
 0. Disable auto-compaction, disable automatic index updates.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Define design documents.
@@ -21,8 +17,6 @@ Steps:
 
 Initial indexing
 ----------------
-Steps:
-
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -31,8 +25,6 @@ Steps:
 
 Incremental indexing
 --------------------
-Steps:
-
 0. Disable auto-compaction, disable automatic index updates.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -44,8 +36,6 @@ Steps:
 
 Static Rebalance
 ----------------
-Steps:
-
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -53,8 +43,6 @@ Steps:
 
 Static Rebalance with Index
 ----------------
-Steps:
-
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Compact bucket.
@@ -64,8 +52,6 @@ Steps:
 
 Initial XDC replication
 -----------------------
-Steps:
-
 0. Disable auto-compaction.
 1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Compact bucket.
