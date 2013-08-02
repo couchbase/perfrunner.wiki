@@ -25,6 +25,7 @@ BgFetcher disk reads/sec
 5. Wait for predefined time (e.g., 30 minutes), report average ep_bg_fetched per node.
 
 Flusher drain rate
+------------------
 0. Disable auto-compaction.
 1. Disable persistence.
 2. Create initial dataset in memory.
