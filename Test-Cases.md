@@ -67,13 +67,23 @@ Static Rebalance with Index
 4. Trigger index build, wait for indexing to finish.
 5. Trigger cluster rebalance (IN/OUT), report total rebalance time.
 
-Dynamic Rebalance
------------------
+Rebalance
+---------
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
 4. Start front-end workload.
 5. Trigger cluster rebalance (IN/OUT), report total rebalance time. Notice that there is a delay before and after rebalance.
+
+Rebalance with Queries
+----------------------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Define design documents.
+5. Trigger index build, wait for indexing to finish.
+6. Start front-end workload with view queries.
+7. Trigger cluster rebalance (IN/OUT), report total rebalance time. Notice that there is a delay before and after rebalance.
 
 Initial XDC replication
 -----------------------
