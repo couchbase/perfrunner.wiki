@@ -165,8 +165,11 @@ XDCR
 The way lag is measured is based on following timeline:
 
 t0 - client performs SET operation for key X on source cluster.
+
 t1 - client receives response from source cluster.
+
 t2 - client starts repeating GET requests for key X (with progressive polling interval) on destination.
+
 t3 - client receives successful response from destination cluster.
 
 The lag is calculated as `t3 - t2`
