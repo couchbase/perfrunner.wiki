@@ -125,28 +125,6 @@ Query throughput
 6. Start read-heavy (80/20) front-end workload with unbounded view queries.
 7. Run workload for predefined time (e.g., 1 hour), report average `couch_view_ops`.
 
-Rebalance
----------
-1. Create initial dataset, wait for persistence and TAP replication.
-2. Create working set via update or read operations, wait for persistence and TAP replication.
-3. Compact bucket.
-4. Start mixed (50/50) front-end workload.
-5. Wait for predefined time (e.g., 20 minutes).
-6. Add/remove/swap nodes and trigger cluster rebalance.
-7. Terminate front-end workload, report total rebalance time in minutes.
-
-Rebalance with Queries
-----------------------
-1. Create initial dataset, wait for persistence and TAP replication.
-2. Create working set via update or read operations, wait for persistence and TAP replication.
-3. Compact bucket.
-4. Define design documents.
-5. Trigger index build, wait for indexing to finish.
-6. Start mixed (50/50) front-end workload with bounded view queries.
-7. Wait for predefined time (e.g., 20 minutes).
-8. Add/remove/swap nodes and trigger cluster rebalance.
-9. Terminate front-end workload, report total rebalance time in minutes.
-
 Initial XDC replication
 -----------------------
 0. Disable auto-compaction.
@@ -154,13 +132,13 @@ Initial XDC replication
 2. Compact bucket.
 3. Initialize remote replication, report average replication rate (items/sec).
 
-XDCR
-----
+Ongoing XDCR
+------------
 1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Initialize remote replication, wait for initial replication, wait for persistence and TAP replication.
-3. Compact bucket.
+3. Compact buckets.
 4. Start mixed (50/50) front-end workload
-7. Run workload for predefined time (e.g., 3 hours), report 90th percentile of XDCR lag.
+5. Run workload for predefined time (e.g., 3 hours), report 90th percentile of XDCR lag.
 
 The way lag is measured is based on following timeline:
 
@@ -173,3 +151,36 @@ t2 - client starts repeating GET requests for key X (with progressive polling in
 t3 - client receives successful response from destination cluster.
 
 The lag is calculated as `t3 - t2`
+
+Rebalance
+---------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start mixed (50/50) front-end workload.
+5. Wait for predefined time (e.g., 20 minutes).
+6. Add/remove/swap nodes and trigger cluster rebalance.
+7. Terminate front-end workload, report total rebalance time in minutes.
+
+Rebalance with view queries
+---------------------------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Define design documents.
+5. Trigger index build, wait for indexing to finish.
+6. Start mixed (50/50) front-end workload with bounded view queries.
+7. Wait for predefined time (e.g., 20 minutes).
+8. Add/remove/swap nodes and trigger cluster rebalance.
+9. Terminate front-end workload, report total rebalance time in minutes.
+
+Rebalance with XDCR
+-------------------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Initialize remote replication, wait for initial replication, wait for persistence and TAP replication.
+3. Create working set via update or read operations, wait for persistence and TAP replication.
+4. Compact buckets.
+5. Start mixed (50/50) front-end workload.
+6. Wait for predefined time (e.g., 20 minutes).
+7. Add/remove nodes on source on destination sides, trigger cluster rebalance.
+8. Terminate front-end workload, report total rebalance time in minutes.
