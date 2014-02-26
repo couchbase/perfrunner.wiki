@@ -8,6 +8,20 @@ We make no changes to Windows settings apart from disabling scheduled disk defra
 
 We also enable parallel bucket and views compaction. Fragmentation threshold differs from default settings and depends on test case and workload.
 
+Hacks
+-----
+Passing alternative "swt":
+
+        ERL_AFLAGS="+swt low /etc/init.d/couchbase-server restart" 
+
+Changing number of vbuckets per bucket:
+
+        COUCHBASE_NUM_VBUCKETS=64 /etc/init.d/couchbase-server restart
+
+Changing memcached settings in 3.0: 
+
+        ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).
+
 Bucket compaction
 -----------------
 0. Disable auto-compaction.
@@ -20,7 +34,7 @@ Bucket compaction
 Index compaction
 ----------------
 0. Disable auto-compaction, disable automatic index updates.
-1. Create initial dataset, wait for persistence and TAP replication.
+1. Create initial dataset, wait for persistence and TAP replaication.
 2. Define design documents.
 3. Trigger index build, wait for indexing to finish.
 4. Mutate all items in dataset. Wait for persistence and TAP replication.
