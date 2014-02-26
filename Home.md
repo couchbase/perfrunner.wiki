@@ -98,11 +98,22 @@ Warm up
 6. Restart all nodes, report master's `ep_warmup_time` in minutes.
 
 TAP/URP throughput
---------------
+------------------
 0. Single node, single bucket.
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Read all data via TAP or UPR protocol, report average throughput (items/sec) measured as:
+
 `total_items / total_time`
+
+Query latency
+-------------
+1. Create initial non-DGM or DGM dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Define design documents.
+5. Trigger index build, wait for indexing to finish.
+6. Start read-heavy (80/20) front-end workload.
+7. Run workload for predefined time (e.g., 1 hour), report 80th of query latency ("stale=update_after" or "stale=false").
 
 Rebalance
 ---------
