@@ -152,11 +152,21 @@ Initial XDC replication
 0. Disable auto-compaction.
 1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Compact bucket.
-3. Initialize remote replication, report average replication rate.
+3. Initialize remote replication, report average replication rate (items/sec).
 
 XDCR
 ----
 1. Create initial dataset (source cluster), wait for persistence and TAP replication.
 2. Initialize remote replication, wait for initial replication, wait for persistence and TAP replication.
 3. Compact bucket.
-4. Run front-end workload, report maximum XDCR lag and maximum XDCR queue length.
+4. Start mixed (50/50) front-end workload
+7. Run workload for predefined time (e.g., 3 hours), report 90th percentile of XDCR lag.
+
+The way lag is measured is based on following timeline:
+
+t0 - client performs SET operation for key X on source cluster.
+t1 - client receives response from source cluster.
+t2 - client starts repeating GET requests for key X (with progressive polling interval) on destination.
+t3 - client receives successful response from destination cluster.
+
+The lag is calculated as `t3 - t2`
