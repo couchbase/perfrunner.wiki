@@ -12,7 +12,7 @@ Hacks
 -----
 Passing alternative "swt":
 
-        ERL_AFLAGS="+swt low /etc/init.d/couchbase-server restart" 
+        ERL_AFLAGS="+swt low" /etc/init.d/couchbase-server restart
 
 Changing number of vbuckets per bucket:
 
