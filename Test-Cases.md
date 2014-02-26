@@ -54,8 +54,8 @@ BgFetcher disk reads/sec
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
-4. Start mixed front-end workload with high cache miss ratio (~80%).
-5. Wait for predefined time (e.g., 30 minutes), report average ep_bg_fetched per node.
+4. Start read-heavy front-end workload with high cache miss ratio (~40%).
+5. Wait for predefined time (e.g., 1 hour), report average `ep_bg_fetched` per node.
 
 Flusher drain rate
 ------------------
