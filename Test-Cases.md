@@ -1,9 +1,21 @@
+Non-default settings
+--------------------
+
+On Linux we set swappiness to 0 and disable transparent huge pages (THP).
+ext4 with no tuning is the most common file system.
+
+We make no changes to Windows settings apart from disabling scheduled disk defragmentation (also called "Disk optimization").
+
+We also enable parallel bucket and views compaction. Fragmentation threshold differs from default settings and depends on test case and workload.
+
 Bucket compaction
 -----------------
 0. Disable auto-compaction.
 1. Create initial dataset, wait for persistence and TAP replication.
-2. Mutate all items in dataset. Wait for persistence and TAP replication.
-3. Trigger bucket compaction, report total compaction time.
+2. Mutate (update) all items in dataset. Wait for persistence and TAP replication.
+3. Trigger bucket compaction, report total compaction throughput (MBytes/sec) measured as:
+
+`(data_disk_size_before_compaction - data_disk_size_after_compaction) / total_compaction_time`
 
 Index compaction
 ----------------
@@ -13,7 +25,28 @@ Index compaction
 3. Trigger index build, wait for indexing to finish.
 4. Mutate all items in dataset. Wait for persistence and TAP replication.
 5. Trigger index build, wait for indexing to finish.
-6. Trigger index compaction, report total compaction time.
+6. Trigger index compaction, report total compaction throughput (MBytes/sec) measured as:
+
+`(views_disk_size_before_compaction - views_disk_size_after_compaction) / total_compaction_time`
+
+Initial indexing
+----------------
+0. Disable auto-compaction.
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Compact bucket.
+3. Define design documents.
+4. Trigger index build, report total indexing time in minutes.
+
+Incremental indexing
+--------------------
+0. Disable auto-compaction, disable automatic index updates.
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Compact bucket.
+3. Define design documents.
+4. Trigger index build, wait for indexing to finish.
+5. Double dataset. Wait for persistence and TAP replication.
+6. Compact bucket.
+7. Trigger index build, report total indexing time in minutes.
 
 BgFetcher disk reads/sec
 ------------------------
@@ -32,24 +65,7 @@ Flusher drain rate
 3. Start background read-only workload.
 4. Enable persistence, wait for persistence. Report average drain rate per node.
 
-Initial indexing
-----------------
-0. Disable auto-compaction.
-1. Create initial dataset, wait for persistence and TAP replication.
-2. Compact bucket.
-3. Define design documents.
-4. Trigger index build, report total indexing time.
 
-Incremental indexing
---------------------
-0. Disable auto-compaction, disable automatic index updates.
-1. Create initial dataset, wait for persistence and TAP replication.
-2. Compact bucket.
-3. Define design documents.
-4. Trigger index build, wait for indexing to finish.
-5. Mutate all items in dataset. Wait for persistence and TAP replication.
-6. Compact bucket.
-7. Trigger index build, report total indexing time.
 
 Static Rebalance
 ----------------
