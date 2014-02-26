@@ -51,37 +51,46 @@ Incremental indexing
 BgFetcher disk reads/sec
 ------------------------
 0. Disable auto-compaction.
-1. Create initial dataset, wait for persistence and TAP replication.
+1. Create initial DGM dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
-4. Start read-heavy front-end workload with high cache miss ratio (~40%).
-5. Wait for predefined time (e.g., 1 hour), report average `ep_bg_fetched` per node.
+4. Start read-heavy (70/30) front-end workload with high cache miss ratio (~40%).
+5. Run workload for predefined time (e.g., 1 hour), report average `ep_bg_fetched` per node.
 
 Flusher drain rate
 ------------------
 0. Disable auto-compaction.
-1. Disable persistence.
-2. Create initial dataset in memory.
-3. Start background read-only workload.
-4. Enable persistence, wait for persistence. Report average drain rate per node.
+1. Create initial DGM dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start write-heavy (90/10) front-end workload.
+5. Run workload for predefined time (e.g., 30 minutes), report average `ep_diskqueue_drain` per node.
 
-
-
-Static Rebalance
-----------------
+OBSERVE latency
+---------------
 0. Disable auto-compaction.
-1. Create initial dataset, wait for persistence and TAP replication.
-2. Compact bucket.
-3. Trigger cluster rebalance (IN/OUT), report total rebalance time.
+1. Create initial DGM dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start write-heavy (80/20) front-end workload.
+5. Run workload for predefined time (e.g., 1 hour), report 95th percentile of OBSERVE latency.
 
-Static Rebalance with Index
+SET/GET latency (in-memory)
 ---------------------------
 0. Disable auto-compaction.
-1. Create initial dataset, wait for persistence and TAP replication.
+1. Create initial non-DGM dataset, wait for persistence and TAP replication.
 2. Compact bucket.
-3. Define design documents.
-4. Trigger index build, wait for indexing to finish.
-5. Trigger cluster rebalance (IN/OUT), report total rebalance time.
+3. Start mixed (50/50) front-end workload.
+4. Run workload for predefined time (e.g., 1 hour), report 95th percentile of SET and GET latency.
+
+GET latency (disk fetches)
+---------------------------
+0. Disable auto-compaction.
+1. Create initial DGM dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start mixed (50/50) front-end workload with high cache miss ratio (~30%).
+4. Run workload for predefined time (e.g., 1 hour), report 95th percentile of GET latency.
 
 Rebalance
 ---------
@@ -89,7 +98,7 @@ Rebalance
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
 4. Start front-end workload.
-5. Trigger cluster rebalance (IN/OUT), report total rebalance time. Notice that there is a delay before and after rebalance.
+5. Trigger cluster rebalance (IN/OUT/SWAP), report total rebalance time. Notice that there is a delay before and after rebalance.
 
 Rebalance with Queries
 ----------------------
