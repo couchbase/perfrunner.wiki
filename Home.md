@@ -12,7 +12,7 @@ Hacks
 -----
 Changing internal settings:
 
-        curl -XPOST http://127.0.0.1:8091/internalSettings -d "maxBucketCount=30"
+        curl -XPOST -u user:password http://host:port/internalSettings -d 'maxBucketCount=30'
 
 Passing alternative "swt":
 
@@ -24,7 +24,7 @@ Changing number of vbuckets per bucket:
 
 Changing memcached settings in 3.0: 
 
-        ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).
+        curl -XPOST -u user:password http://host:port/diag/eval -d 'ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).'
 
 Bucket compaction
 -----------------
