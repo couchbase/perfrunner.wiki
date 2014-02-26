@@ -112,16 +112,28 @@ Query latency
 3. Compact bucket.
 4. Define design documents.
 5. Trigger index build, wait for indexing to finish.
-6. Start read-heavy (80/20) front-end workload.
+6. Start read-heavy (80/20) front-end workload with bounded view queries.
 7. Run workload for predefined time (e.g., 1 hour), report 80th of query latency ("stale=update_after" or "stale=false").
+
+Query throughput
+----------------
+1. Create initial non-DGM dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Define design documents.
+5. Trigger index build, wait for indexing to finish.
+6. Start read-heavy (80/20) front-end workload with unbounded view queries.
+7. Run workload for predefined time (e.g., 1 hour), report average `couch_view_ops`.
 
 Rebalance
 ---------
 1. Create initial dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
-4. Start front-end workload.
-5. Trigger cluster rebalance (IN/OUT/SWAP), report total rebalance time. Notice that there is a delay before and after rebalance.
+4. Start mixed (50/50) front-end workload.
+5. Wait for predefined time (e.g., 20 minutes).
+6. Add/remove/swap nodes and trigger cluster rebalance.
+7. Terminate front-end workload, report total rebalance time in minutes.
 
 Rebalance with Queries
 ----------------------
@@ -130,8 +142,10 @@ Rebalance with Queries
 3. Compact bucket.
 4. Define design documents.
 5. Trigger index build, wait for indexing to finish.
-6. Start front-end workload with view queries.
-7. Trigger cluster rebalance (IN/OUT), report total rebalance time. Notice that there is a delay before and after rebalance.
+6. Start mixed (50/50) front-end workload with bounded view queries.
+7. Wait for predefined time (e.g., 20 minutes).
+8. Add/remove/swap nodes and trigger cluster rebalance.
+9. Terminate front-end workload, report total rebalance time in minutes.
 
 Initial XDC replication
 -----------------------
