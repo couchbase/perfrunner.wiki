@@ -86,7 +86,7 @@ GET latency (disk fetches)
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
 4. Start mixed (50/50) front-end workload with high cache miss ratio (~30%).
-4. Run workload for predefined time (e.g., 1 hour), report 95th percentile of GET latency.
+5. Run workload for predefined time (e.g., 1 hour), report 95th percentile of GET latency.
 
 Warm up
 -------
