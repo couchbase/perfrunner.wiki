@@ -29,7 +29,7 @@ Bucket compaction
 2. Mutate (update) all items in dataset. Wait for persistence and TAP replication.
 3. Trigger bucket compaction, report total compaction throughput (MBytes/sec) measured as:
 
-`(data_disk_size_before_compaction - data_disk_size_after_compaction) / total_compaction_time`
+        (data_disk_size_before_compaction - data_disk_size_after_compaction) / total_compaction_time
 
 Index compaction
 ----------------
@@ -41,7 +41,7 @@ Index compaction
 5. Trigger index build, wait for indexing to finish.
 6. Trigger index compaction, report total compaction throughput (MBytes/sec) measured as:
 
-`(views_disk_size_before_compaction - views_disk_size_after_compaction) / total_compaction_time`
+        (views_disk_actual_size_before_compaction - views_disk_size_actual_after_compaction) / total_compaction_time
 
 Initial indexing
 ----------------
@@ -127,7 +127,7 @@ Query latency
 4. Define design documents.
 5. Trigger index build, wait for indexing to finish.
 6. Start read-heavy (80/20) front-end workload with bounded view queries.
-7. Run workload for predefined time (e.g., 1 hour), report 80th of query latency ("stale=update_after" or "stale=false").
+7. Run workload for predefined time (e.g., 1 hour), report 80th of query latency (`stale=update_after` or `stale=false`).
 
 Query throughput
 ----------------
