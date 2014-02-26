@@ -59,7 +59,6 @@ BgFetcher disk reads/sec
 
 Flusher drain rate
 ------------------
-0. Disable auto-compaction.
 1. Create initial DGM dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
@@ -68,7 +67,6 @@ Flusher drain rate
 
 OBSERVE latency
 ---------------
-0. Disable auto-compaction.
 1. Create initial DGM dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
@@ -77,7 +75,6 @@ OBSERVE latency
 
 SET/GET latency (in-memory)
 ---------------------------
-0. Disable auto-compaction.
 1. Create initial non-DGM dataset, wait for persistence and TAP replication.
 2. Compact bucket.
 3. Start mixed (50/50) front-end workload.
@@ -85,12 +82,27 @@ SET/GET latency (in-memory)
 
 GET latency (disk fetches)
 ---------------------------
-0. Disable auto-compaction.
 1. Create initial DGM dataset, wait for persistence and TAP replication.
 2. Create working set via update or read operations, wait for persistence and TAP replication.
 3. Compact bucket.
 4. Start mixed (50/50) front-end workload with high cache miss ratio (~30%).
 4. Run workload for predefined time (e.g., 1 hour), report 95th percentile of GET latency.
+
+Warm up
+-------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start mixed (50/50) front-end workload.
+5. Run workload for predefined time (e.g., 1 hour).
+6. Restart all nodes, report master's `ep_warmup_time` in minutes.
+
+TAP/URP throughput
+--------------
+0. Single node, single bucket.
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Read all data via TAP or UPR protocol, report average throughput (items/sec) measured as:
+`total_items / total_time`
 
 Rebalance
 ---------
