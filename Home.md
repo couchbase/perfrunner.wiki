@@ -10,6 +10,10 @@ We also enable parallel bucket and views compaction. Fragmentation threshold dif
 
 Hacks
 -----
+Changing internal settings:
+
+        curl -XPOST http://127.0.0.1:8091/internalSettings -d "maxBucketCount=30"
+
 Passing alternative "swt":
 
         ERL_AFLAGS="+swt low" /etc/init.d/couchbase-server restart
