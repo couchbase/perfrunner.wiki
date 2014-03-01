@@ -181,8 +181,24 @@ Rebalance
 3. Compact bucket.
 4. Start mixed (50/50) front-end workload.
 5. Wait for predefined time (e.g., 20 minutes).
-6. Add/remove/swap nodes and trigger cluster rebalance.
-7. Terminate front-end workload, report total rebalance time in minutes.
+6. Add/remove/swap nodes
+7. Trigger cluster rebalance, wait for rebalance to finish.
+8. Wait for predefined time (e.g., 20 minutes).
+9. Terminate front-end workload, report total rebalance time in minutes.
+
+Rebalance after failover
+------------------------
+1. Create initial dataset, wait for persistence and TAP replication.
+2. Create working set via update or read operations, wait for persistence and TAP replication.
+3. Compact bucket.
+4. Start mixed (50/50) front-end workload.
+5. Wait for predefined time (e.g., 20 minutes).
+6. "Failover" one node.
+7. Add it back.
+8. Wait for predefined time (e.g., 10 minutes).
+9. Trigger cluster rebalance, wait for rebalance to finish.
+10. Wait for predefined time (e.g., 20 minutes).
+11. Terminate front-end workload, report total rebalance time in minutes.
 
 Rebalance with view queries
 ---------------------------
@@ -194,7 +210,9 @@ Rebalance with view queries
 6. Start mixed (50/50) front-end workload with bounded view queries.
 7. Wait for predefined time (e.g., 20 minutes).
 8. Add/remove/swap nodes and trigger cluster rebalance.
-9. Terminate front-end workload, report total rebalance time in minutes.
+8. Wait for rebalance to finish.
+9. Wait for predefined time (e.g., 20 minutes).
+10. Terminate front-end workload, report total rebalance time in minutes.
 
 Rebalance with XDCR
 -------------------
