@@ -24,7 +24,7 @@ Changing number of vbuckets per bucket:
 
 Changing memcached settings in 3.0: 
 
-        curl -XPOST -u user:password http://host:port/diag/eval -d 'ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).'
+        curl -XPOST -u user:password -d 'ns_bucket:update_bucket_props("default", [{extra_config_string, "max_num_shards=1"}]).' http://127.0.0.1:8091/diag/eval
 
 Changing number of shards:
 
