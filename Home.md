@@ -127,6 +127,21 @@ TAP/URP throughput
 
 `total_items / total_time`
 
+Memory fragmentation
+--------------------
+0. Keys look like 'AB_972518218995_0'.
+0. Values are several fields like this one '{"pn": "972516875596", "nam": "XxxxPhone_i5qbqg7iqugeg96v"};'.
+0. Single node, single bucket.
+1. Load 5M items, 700-1400 bytes, average 1KB (11-22 fields). 
+2. Append data 
+    2.1. Mark first 80% of items as working set. 
+    2.2. Randomly update 75% of items in working set by adding 1 field at a time (62 bytes). 
+    2.3. Mark first 40% of items as working set. 
+    2.4. Randomly update 75% of items in working set by adding 1 field at a time (62 bytes). 
+    2.5. Mark first 20% of items as working set. 
+    2.6. Randomly update 75% of items in working set by adding 1 field at a time (62 bytes). 
+3. Repeat step #2 5 times.
+
 Query latency
 -------------
 1. Create initial non-DGM or DGM dataset, wait for persistence and TAP replication.
