@@ -30,6 +30,17 @@ Changing number of shards:
 
         curl -XPOST -u user:password -d 'ns_bucket:update_bucket_props("default", [{extra_config_string, "max_num_shards=1"}]).' http://127.0.0.1:8091/diag/eval
 
+Netem
+-----
+
+	tc qdisc del dev em1 root
+	tc qdisc add dev em1 handle 1: root htb
+	tc class add dev em1 parent 1: classid 1:1 htb rate 1gbit
+	tc class add dev em1 parent 1:1 classid 1:11 htb rate 1gbit
+	tc qdisc add dev em1 parent 1:11 handle 10: netem delay 100ms 5ms loss 0.01% 50% duplicate 0.005% corrupt 0.005%
+	tc filter add dev em1 protocol ip prio 1 u32 match ip dst 172.23.100.19 flowid 1:11
+
+
 Bucket compaction
 -----------------
 0. Disable auto-compaction.
