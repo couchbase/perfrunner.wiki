@@ -12,7 +12,7 @@ Hacks
 -----
 Changing internal settings:
 
-        curl -XPOST -u user:password http://host:port/internalSettings -d 'maxBucketCount=30'
+        curl -XPOST -u Administrator:password http://host:port/internalSettings -d 'maxBucketCount=30'
 
 Passing alternative "swt":
 
@@ -24,11 +24,15 @@ Changing number of vbuckets per bucket:
 
 Changing memcached settings in 3.0: 
 
-        curl -XPOST -u user:password -d 'ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).' http://127.0.0.1:8091/diag/eval
+        curl -XPOST -u Administrator:password -d 'ns_config:set({node, node(), {memcached, extra_args}}, ["-t12", "-c5000"]).' http://127.0.0.1:8091/diag/eval
 
 Changing number of shards:
 
-        curl -XPOST -u user:password -d 'ns_bucket:update_bucket_props("default", [{extra_config_string, "max_num_shards=1"}]).' http://127.0.0.1:8091/diag/eval
+        curl -XPOST -u Administrator:password -d 'ns_bucket:update_bucket_props("default", [{extra_config_string, "max_num_shards=1"}]).' http://127.0.0.1:8091/diag/eval
+
+Monitoring Erlang run queues:
+
+        wget -O- -q --user=Administrator --password=password --post-data 'erlang:statistics(run_queues).' http://127.0.0.1:8091/diag/eval
 
 Netem
 -----
