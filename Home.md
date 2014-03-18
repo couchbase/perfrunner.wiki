@@ -230,6 +230,21 @@ Rebalance after failover
 0. Wait for predefined time (e.g., 20 minutes).
 0. Terminate front-end workload, report total rebalance time in minutes.
 
+Rebalance after graceful failover
+------------------------
+0. Create initial dataset, wait for persistence and TAP replication.
+0. Create working set via update or read operations, wait for persistence and TAP replication.
+0. Compact bucket.
+0. Start mixed (50/50) front-end workload.
+0. Wait for predefined time (e.g., 20 minutes).
+0. Gracefully "failover" one node.
+0. Wait for "failover rebalance" to finish, report total rebalance time in minutes.
+0. Add node back.
+0. Wait for predefined time (e.g., 10 minutes).
+0. Trigger cluster rebalance, wait for rebalance to finish.
+0. Wait for predefined time (e.g., 20 minutes).
+0. Terminate front-end workload, report total rebalance time in minutes.
+
 Rebalance with view queries
 ---------------------------
 0. Create initial dataset, wait for persistence and TAP replication.
