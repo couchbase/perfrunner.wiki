@@ -26,7 +26,7 @@ The password of the vagrant user is "vagrant". Enter "couchbase" when you're ask
 
 On my machine it took about 15s to get the SSH prompts, so be partient.
 
-Nex we try out if the newly setup root account works properly and installing additional packages.
+Next we try out if the newly setup root account works properly and installing additional packages.
 Hence the password you are prompted for is this time "couchbase":
 
     for i in 1 2 3 4; do ssh root@192.168.105.10${i} 'apt-get -y install numactl sysstat'; done 
@@ -68,7 +68,7 @@ Comment one line 241 in `perfrunner/utils/cluster.py`out:
     #cm.set_services()
     cm.set_mem_quota()
 
-Perfrunner needs to run on the modified cbagen, hence we symlink it:
+Perfrunner needs to run on the modified cbagent, hence we symlink it:
 
     rm -Rf perfrunner/env/lib/python2.7/site-packages/cbagent
     ln -sr cbagent/cbagent perfrunner/env/lib/python2.7/site-packages/cbagent
