@@ -62,12 +62,6 @@ Perfrunner consists of several pieces and some need to be patched as the changes
     make build
     cd ..
 
-Comment one line 241 in `perfrunner/utils/cluster.py`out:
-
-    cm.set_data_path()
-    #cm.set_services()
-    cm.set_mem_quota()
-
 Perfrunner needs to run on the modified cbagent, hence we symlink it:
 
     rm -Rf perfrunner/env/lib/python2.7/site-packages/cbagent
