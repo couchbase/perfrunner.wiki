@@ -56,9 +56,6 @@ Perfrunner consists of several pieces and some need to be patched as the changes
     git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/80/50180/1 && git cherry-pick FETCH_HEAD
     git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/81/50181/1 && git cherry-pick FETCH_HEAD
 
-    git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/25/48925/1 && git cherry-pick FETCH_HEAD
-    git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/26/48926/1 && git cherry-pick FETCH_HEAD
-    git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/27/48927/1 && git cherry-pick FETCH_HEAD
     make build
     cd ..
 
