@@ -113,4 +113,4 @@ Resetting cluster
 
 Once you've run a test and want to run another one, you need to clean it up. This one-liner will do it:
 
-    for i in 1 2 3 4; do ssh root@192.168.105.10${i} '/etc/init.d/couchbase-server stop ; rm -f rm /opt/couchbase/var/lib/couchbase/ip*; rm -f /opt/couchbase/couchbase/var/lib/couchbase/config/config.dat ; rm -rf /opt/couchbase/var/lib/couchbase/data/ ; /etc/init.d/couchbase-server start'; done
+    for i in 1 2 3 4; do ssh root@192.168.105.10${i} '/etc/init.d/couchbase-server stop ; rm -f rm /opt/couchbase/var/lib/couchbase/ip*; rm -f /opt/couchbase/var/lib/couchbase/config/config.dat ; rm -rf /opt/couchbase/var/lib/couchbase/data/ ; /etc/init.d/couchbase-server start'; done
