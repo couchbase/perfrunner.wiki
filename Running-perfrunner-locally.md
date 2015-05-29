@@ -29,7 +29,7 @@ On my machine it took about 15s to get the SSH prompts, so be partient.
 Next we try out if the newly setup root account works properly and installing additional packages.
 Hence the password you are prompted for is this time "couchbase":
 
-    for i in 1 2 3 4; do ssh root@192.168.105.10${i} 'apt-get -y install numactl sysstat'; done 
+    for i in 1 2 3 4; do ssh root@192.168.105.10${i} 'apt-get -y install numactl sysstat atop'; done 
 
 That's all that's needed for the virtual machines.
 
