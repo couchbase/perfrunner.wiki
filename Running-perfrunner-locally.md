@@ -45,7 +45,7 @@ Perfrunner consists of several pieces and some need to be patched as the changes
 
 ### Setting up perfrunner
 
-    git clone https://github.com/couchbaselabs/perfrunner.git
+    git clone https://github.com/couchbase/perfrunner.git
 
     cd perfrunner
     git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/81/50181/1 && git cherry-pick FETCH_HEAD
