@@ -41,12 +41,7 @@ Perfrunner consists of several pieces and some need to be patched as the changes
 
 ### Setting up cbagent
 
-    git clone https://github.com/couchbaselabs/cbagent.git
-
-    cd cbagent
-    git fetch ssh://vmx@review.couchbase.org:29418/cbagent refs/changes/26/50126/1 && git cherry-pick FETCH_HEAD
-    git fetch ssh://vmx@review.couchbase.org:29418/cbagent refs/changes/27/50127/1 && git cherry-pick FETCH_HEAD
-    cd ..
+    git clone https://github.com/couchbase/cbagent.git
 
 ### Setting up perfrunner
 
