@@ -95,12 +95,11 @@ In a separate terminal start cbmonitor
 Setup the cluster for a specific test you want to run:
 
     cd perfrunner
-   ./env/bin/python -m perfrunner.utils.cluster -c clusters/vagrant302ubuntu12.spec -t <your-test-file>
+   ./env/bin/python -m perfrunner.utils.cluster -c clusters/vagrant.spec -t tests/<your-test> \ "clusters.vagrant.\"192.168.105.101:8091 192.168.105.102:8091 192.168.105.103:8091 192.168.105.104:8091\""
 
 Run the actual test:
 
-    ./env/bin/python -m perfrunner -c clusters/vagrant302ubuntu12.spec -t <your-test-file> --local --nodebug "stats.cbmonitor_host.\"localhost:8000\",stats.seriesly_host.\"localhost\""
-
+    ./env/bin/python -m perfrunner -c clusters/vagrant.spec -t <your-test-file> --local --nodebug "stats.cbmonitor_host.\"localhost:8000\",stats.seriesly_host.\"localhost\",clusters.vagrant.\"192.168.105.101:8091 192.168.105.102:8091 192.168.105.103:8091 192.168.105.104:8091\""
 
 Resetting cluster
 -----------------
