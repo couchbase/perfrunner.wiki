@@ -39,24 +39,13 @@ Setting up the perfrunner environment
 
 Perfrunner consists of several pieces and some need to be patched as the changes are not merged upstream yet.
 
-### Setting up cbagent
-
-    git clone https://github.com/couchbase/cbagent.git
-
 ### Setting up perfrunner
 
     git clone https://github.com/couchbase/perfrunner.git
 
     cd perfrunner
-    git fetch ssh://vmx@review.couchbase.org:29418/perfrunner refs/changes/81/50181/1 && git cherry-pick FETCH_HEAD
-
     make build
     cd ..
-
-Perfrunner needs to run on the modified cbagent, hence we symlink it:
-
-    rm -Rf perfrunner/env/lib/python2.7/site-packages/cbagent
-    ln -sr cbagent/cbagent perfrunner/env/lib/python2.7/site-packages/cbagent
 
 ### Setting up a seriesly server
 
