@@ -84,7 +84,7 @@ In a separate terminal start cbmonitor
 Setup the cluster for a specific test you want to run:
 
     cd perfrunner
-   ./env/bin/python -m perfrunner.utils.cluster -c clusters/vagrant.spec -t tests/<your-test> \ "clusters.vagrant.\"192.168.105.101:8091 192.168.105.102:8091 192.168.105.103:8091 192.168.105.104:8091\""
+    ./env/bin/python -m perfrunner.utils.cluster -c clusters/vagrant.spec -t tests/<your-test> \ "clusters.vagrant.\"192.168.105.101:8091 192.168.105.102:8091 192.168.105.103:8091 192.168.105.104:8091\""
 
 Run the actual test:
 
