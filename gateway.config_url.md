@@ -2,7 +2,7 @@ In [perf run 684](http://ci.sc.couchbase.com/view/sync%20gateway/job/cen006-p0-c
 
 How to use this:
 
-- Create a sync gw config template based on [this template](https://github.com/couchbaselabs/perfrunner/blob/master/templates/gateload_config_template.json)
+- Create a sync gw config template based on [this template](https://github.com/couchbase/perfrunner/blob/master/templates/gateway_config_template.json)
 - Upload to a gist 
 - Find the **raw URL** of this gist
 - Go to git.io and create a shortened URL for this gist, for example: http://git.io/Np2l
